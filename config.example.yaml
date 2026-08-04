@@ -1,0 +1,72 @@
+# xbox360mouse configuration
+# Copy this to ~/.config/xbox360mouse/config.yaml and customize.
+#
+# Run `xbox360mouse list-modes` to see all active modes and bindings.
+# Run `xbox360mouse config` to open this file in your editor.
+
+global:
+  dead_zone: 0.15           # Axis values below this are ignored (0.0–1.0)
+  polling_rate_hz: 120      # How often per second to update mouse position
+  rumble_on_action: true    # Vibrate controller on button press
+  rumble_strength: 0.4      # Rumble intensity (0.0–1.0)
+  mode_switch_button: LB    # Button that cycles through modes
+  acceleration_curve: exponential  # "linear" or "exponential"
+  exponent: 1.6             # Curve exponent (exponential only); higher = slower near center
+  sensitivity: 18           # Base mouse speed multiplier
+
+# --- MODES ---
+# Each mode has a name and a set of bindings.
+# Add, remove, or rename modes freely.
+# The mode_switch_button (LB by default) cycles through all modes in order.
+#
+# Available input names:
+#   Sticks:   left_stick, left_stick_x, left_stick_y,
+#             right_stick_x, right_stick_y
+#   Triggers: LT, RT  (0.0 = released, 1.0 = fully pressed)
+#   Buttons:  A, B, X, Y, LB, RB, START, BACK, LS, RS, GUIDE
+#   D-pad:    DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT
+#
+# Available actions:
+#   mouse_move                    — left_stick only; moves cursor
+#   mouse_click left|right|middle — sends a mouse button
+#   scroll vertical|horizontal    — scrolls in that direction
+#   key <keyname>                 — press a single key (e.g. key space)
+#   combo <key+key+...>           — key combination (e.g. combo ctrl+c)
+#   type <text>                   — type literal text
+#   run <shell command>           — run a shell command
+#   mode_switch                   — cycle to next mode (same as LB)
+#   rumble                        — trigger vibration only
+#   none                          — disable this input in this mode
+
+modes:
+  - name: Mouse
+    bindings:
+      left_stick: mouse_move
+      right_stick_y: scroll vertical
+      right_stick_x: scroll horizontal
+      RT: mouse_click left
+      LT: mouse_click right
+      RB: mouse_click middle
+      A: mouse_click left
+      B: mouse_click right
+
+  - name: Media
+    bindings:
+      A: key space              # play/pause
+      B: combo ctrl+w           # close tab/window
+      X: combo ctrl+shift+tab   # previous tab
+      Y: combo ctrl+tab         # next tab
+      DPAD_UP: key volumeup
+      DPAD_DOWN: key volumedown
+      DPAD_LEFT: key previoussong
+      DPAD_RIGHT: key nextsong
+      left_stick_y: scroll vertical
+      RT: combo super+l         # lock screen
+      START: run "notify-send 'xbox360mouse' 'Media mode active'"
+
+  # Add your own modes below!
+  # - name: Gaming
+  #   bindings:
+  #     A: key space
+  #     left_stick_y: scroll vertical
+  #     ...

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "xbox360mouse"
+version = "0.1.0"
+description = "Use an Xbox 360 controller as a fully configurable mouse and keyboard on Linux"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "evdev>=1.7",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+xbox360mouse = "xbox360mouse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xbox360mouse*"]
